@@ -1,0 +1,12 @@
+- User can **C.R.U.D** account on platform
+- User can **C.R.U.D** Project as Owner
+- User can add multiple Project Images
+- Project is displayed to other Users where they can view
+- If User is interested in Project:
+    - Option 1: Swipe to save Project to their Saved Projects
+    - Option 2: View Project Details 
+        - This will provide detailed information on Project and brief info on the Owner
+- If User is not interested, Swipe in opposite direction and move on
+- User, not Owner can also just like/unlike Project
+    - In this case, just update Project likes/interests amount
+- User can **C.R.U.D** Comment to Project
