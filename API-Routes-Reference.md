@@ -1,5 +1,3 @@
-# API Routes
-
 **_All Syncra API routes are prepended with `/api/{currentAPIVersion}` (Example: /api/v1/projects/:projectId)_**
 
 ### Current API Version
