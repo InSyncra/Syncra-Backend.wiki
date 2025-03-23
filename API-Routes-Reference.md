@@ -311,3 +311,192 @@ All endpoints that require user authentication in addition to being the current 
             "message": "User deleted successfully"
         }
         ```
+## Projects Endpoints
+
+### Create Project
+#### POST /projects
+- **Require Auth**: `True` (uses `requireAuth` middleware)
+- **Request**:
+  - **Body** (JSON):
+    ```json
+    {
+      "title": "required string",
+      "description": "required string",
+      "githubUrl": "required string",
+      "isPublic": "optional boolean",
+      "thumbnailUrl": "optional string"
+    }
+    ```
+- **Response**:
+  - **Success**:
+    - **Status**: 201 Created
+    - **Body**: Returns the newly created project object. For example:
+      ```json
+      {
+        "id": "generated_id",
+        "title": "Project Title",
+        "description": "Project description",
+        "githubUrl": "https://github.com/example/project",
+        "isPublic": true,
+        "thumbnailUrl": "https://example.com/thumbnail.jpg",
+        "createdAt": "2025-02-20T14:30:00.000Z",
+        "updatedAt": "2025-02-20T14:30:00.000Z"
+      }
+      ```
+  - **Error: Validation Error**:
+    - **Status**: 400 Bad Request
+    - **Body**:
+      ```json
+      {
+        "error": "Validation error details from zod"
+      }
+      ```
+
+---
+
+### Get All Projects
+#### GET /projects
+- **Require Auth**: `False`
+- **Request**:
+  - No body required.
+- **Response**:
+  - **Success**:
+    - **Status**: 200 OK
+    - **Body**: Returns an array of project objects. For example:
+      ```json
+      [
+        {
+          "id": "generated_id",
+          "title": "Project Title",
+          "description": "Project description",
+          "githubUrl": "https://github.com/example/project",
+          "isPublic": true,
+          "thumbnailUrl": "https://example.com/thumbnail.jpg",
+          "createdAt": "2025-02-20T14:30:00.000Z",
+          "updatedAt": "2025-02-20T14:30:00.000Z"
+        }
+      ]
+      ```
+  - **Error**:
+    - **Status**: 500 Internal Server Error
+    - **Body**:
+      ```json
+      {
+        "error": "Error details"
+      }
+      ```
+
+---
+
+### Get Project by ID
+#### GET /projects/:id
+- **Require Auth**: `False`
+- **Request**:
+  - **Parameters**: 
+    - `id` — The ID of the project.
+- **Response**:
+  - **Success**:
+    - **Status**: 200 OK
+    - **Body**: Returns the project object with the given ID. For example:
+      ```json
+      {
+        "id": "generated_id",
+        "title": "Project Title",
+        "description": "Project description",
+        "githubUrl": "https://github.com/example/project",
+        "isPublic": true,
+        "thumbnailUrl": "https://example.com/thumbnail.jpg",
+        "createdAt": "2025-02-20T14:30:00.000Z",
+        "updatedAt": "2025-02-20T14:30:00.000Z"
+      }
+      ```
+  - **Error: Not Found**:
+    - **Status**: 404 Not Found
+    - **Body**:
+      ```json
+      {
+        "error": "Project not found"
+      }
+      ```
+
+---
+
+### Update Project
+#### PUT /projects/:id
+- **Require Auth**: `True` (uses `requireAuth` middleware)
+- **Request**:
+  - **Parameters**:
+    - `id` — The ID of the project to update.
+  - **Body** (JSON): Same structure as **Create Project**:
+    ```json
+    {
+      "title": "required string",
+      "description": "required string",
+      "githubUrl": "required string",
+      "isPublic": "optional boolean",
+      "thumbnailUrl": "optional string"
+    }
+    ```
+- **Response**:
+  - **Success**:
+    - **Status**: 200 OK
+    - **Body**: Returns the updated project object. For example:
+      ```json
+      {
+        "id": "generated_id",
+        "title": "Updated Project Title",
+        "description": "Updated project description",
+        "githubUrl": "https://github.com/example/project",
+        "isPublic": false,
+        "thumbnailUrl": "https://example.com/new-thumbnail.jpg",
+        "createdAt": "2025-02-20T14:30:00.000Z",
+        "updatedAt": "2025-03-01T12:00:00.000Z"
+      }
+      ```
+  - **Error: Validation Error or Not Found**:
+    - **Status**: 400 Bad Request or 404 Not Found
+    - **Body**:
+      ```json
+      {
+        "error": "Validation error details or 'Project not found'"
+      }
+      ```
+
+---
+
+### Delete Project
+#### DELETE /projects/:id
+- **Require Auth**: `True` (uses `requireAuth` middleware)
+- **Request**:
+  - **Parameters**:
+    - `id` — The ID of the project to delete.
+- **Response**:
+  - **Success**:
+    - **Status**: 200 OK
+    - **Body**:
+      ```json
+      {
+        "message": "Project deleted successfully"
+      }
+      ```
+  - **Error: Not Found**:
+    - **Status**: 404 Not Found
+    - **Body**:
+      ```json
+      {
+        "error": "Project not found"
+      }
+      ```
+
+---
+
+### Additional Notes
+
+- **Validation**:  
+  The endpoints use [Zod](https://github.com/colinhacks/zod) for validating the request body. If the data does not meet the defined schema, an error response will be sent with details about the missing or invalid fields.
+
+- **Database**:  
+  All interactions with project data are handled via [Prisma](https://www.prisma.io/), which communicates with your database. In case of any database-related errors, a 500 Internal Server Error might be returned.
+
+- **Error Handling**:  
+  The controllers use try-catch blocks and pass errors to a central error-handling middleware, ensuring consistent error responses across all endpoints.
