@@ -52,7 +52,7 @@ All endpoints that require user authentication in addition to being the current 
 
 ## Accounts Endpoints
 ### Create Account / Signup
-#### POST /accounts/signup
+#### POST /auth/signup
 - Require Auth: `False`
 - Request:
     - Body:
@@ -114,7 +114,7 @@ All endpoints that require user authentication in addition to being the current 
             }
             ```
 ### Account Login
-#### POST /accounts/login
+#### POST /auth/login
 - Require Auth: `False`
 - Request:
     - Route: `POST /accounts/login`
@@ -159,7 +159,7 @@ All endpoints that require user authentication in addition to being the current 
             }
             ```
 ### Account Logout
-#### DELETE /accounts
+#### DELETE /auth/logout
 - Require Auth: `False`
 - Request:
     - Body: None
