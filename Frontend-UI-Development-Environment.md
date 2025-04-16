@@ -11,7 +11,7 @@ This setup allows you to run the backend API locally with your own PostgreSQL da
 
 1. Start the backend and database:
    ```bash
-   docker-compose up -d
+   docker compose up -d
    ```
 
 2. The backend API will be available at `http://localhost:8000`
