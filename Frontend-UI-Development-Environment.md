@@ -1,4 +1,4 @@
-# Backend Development Environment
+# Syncra-Backend v1.2.2 Provides A Development Environment for Frontend
 
 This setup allows you to run the backend API locally with your own PostgreSQL database instance, without needing access to the backend repository.
 
