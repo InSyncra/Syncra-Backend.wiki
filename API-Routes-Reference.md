@@ -1,5 +1,15 @@
 **_All Syncra API routes are prepended with `/api/{currentAPIVersion}` (Example: /api/v1/projects/:projectId)_**
 
+## Standardized API Response
+All requests, with exception to [Nonexistent Routes](#Nonexistent-Routes) and request body validation errors (see [Accounts Endpoints](#Accounts-Endpoints)) will return the following json
+```json
+{
+  "data": any[] | object | null,
+  "error": string | null,
+  "success": boolean (depends on data or error being given)
+}
+```
+
 ### Current API Version
 - `v1`: Initial API Design
 
@@ -8,9 +18,11 @@ Routes that are not listed or routes with the incorrect request method will retu
 
 ```json
 {
+    "data": null
     "title": "Not Found",
-    "message": "The requested resource could not be found.",
+    "error": "Error data",
     "status": 404,
+    "success": false
     "stack": "Stack trace error if in development mode"
 }
 ```
@@ -19,6 +31,11 @@ Routes that are not listed or routes with the incorrect request method will retu
 Endpoints that require a current user to be logged in.
 
 - **Request**: Endpoints that require authentication
+     - Headers:
+         - Content-Type: application/json (optional)
+         - Authorization: `Bearer <Provided Clerk token>` (This is required now)
+     - Body: None
+
 - **Error Response**:
     - Status Code: 401 Unauthorized
     - Headers:
@@ -26,7 +43,8 @@ Endpoints that require a current user to be logged in.
     - Body:
         ```json
         {
-            "message": "This route requires authentication",
+            "data": null,
+            "error": "error data"
             "status": 401,
             "title": "Unauthorized"
             "stack": "Stack track error if in development mode"
@@ -46,6 +64,8 @@ All endpoints that require user authentication in addition to being the current 
 - Body:
     ```json
     {
+        "data": null,
+        "success": false
         "error": "Forbidden"
     }
     ```
@@ -62,20 +82,19 @@ All endpoints that require user authentication in addition to being the current 
         "nickname": "optional",
         "username": "required",
         "email": "required",
-        "password": "required",
         "birthdate": "required",
-       "profession": "optional",
-       "skillLevel": "optional",
-       "avatar": "optional",
-       "bio": "optional",
-       "githubUrl": "optional"
+        "profession": "optional",
+        "skillLevel": "optional",
+        "avatar": "optional",
+        "bio": "optional",
+        "githubUrl": "optional"
         ```
 - Response:
     - `Success`:
         - Status: 201 Created
         - Body:
             ```json
-            {
+            "data": {
                 "id": "cuid()",
                 "firstName": "John",
                 "lastName": "Doe",
@@ -85,12 +104,15 @@ All endpoints that require user authentication in addition to being the current 
                 "birthdate": "1990-01-01",
                 "profession": "Software Engineer | null",
                 "skillLevel": "Intermediate | null",
+                "clerkId": "(provided by Clerk)"
                 "avatar": "https://example.com/avatar.jpg | null",
                 "bio": "I love coding | null",
                 "githubUrl": "https://github.com/johndoe | null",
                 "createdAt": "2025-02-20T14:30:00.000Z",
                 "updatedAt": "2025-02-20T14:30:00.000Z"
-            }
+            },
+            "success": true,
+            "error": null
             ```
     - `Error: User exists with same email or username`
         - Status: 400 Bad Request
@@ -103,7 +125,8 @@ All endpoints that require user authentication in addition to being the current 
         - Body:
             ```json
             {
-                "message": "Missing or invalid parameters"
+                "data": 
+                "title": "Missing or invalid parameters"
                 "errors": [
                     "Invalid email",
                     "Username is required",
